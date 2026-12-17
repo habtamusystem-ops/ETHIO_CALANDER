@@ -1,0 +1,21 @@
+{
+  "name": "የኢትዮጵያ ቀን መቁጠሪያ",
+  "short_name": "EthCalendar",
+  "description": "የኢትዮጵያ ቀን መቁጠሪያ፣ ቀን መቀየሪያ እና ማስታወሻ መያዣ - Habtamu Eshetu",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#078930",
+  "icons": [
+    {
+      "src": "Ethiopian-calander.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "Ethiopian-calander.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

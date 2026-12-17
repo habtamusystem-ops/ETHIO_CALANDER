@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Calendar - Habtamu Eshetu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/jpeg" href="Ethiopian-calander.jpg">
+    <link rel="apple-touch-icon" href="Ethiopian-calander.jpg">
+    <meta name="theme-color" content="#078930">
+</head>
+<body>
+    <!-- 1. የመጀመሪያ መስመር የተማሪ መረጃ -->
+    <div class="student-top-bar">
+        <span><strong>Name:</strong> Habtamu Eshetu</span>
+        <span class="sep">|</span>
+        <span><strong>ID:</strong> 00666/17</span>
+        <span class="sep">|</span>
+        <span><strong>Section:</strong> 2</span>
+    </div>
+
+    <!-- የኢትዮጵያ ሰንደቅ ዓላማ ቀለማት መስመር -->
+    <div class="eth-flag-strip">
+        <span class="flag-green"></span>
+        <span class="flag-yellow"></span>
+        <span class="flag-red"></span>
+    </div>
+
+    <!-- 2. Top Header & Navigation Bar (እንደ ፎቶው ዲዛይን) -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand-block">
+                <div class="app-icon-box" id="app-icon-box">
+                    <img src="Ethiopian-calander.jpg" alt="Ethiopian Calendar Icon" id="custom-app-icon"
+                         onload="document.getElementById('fallback-svg-icon').style.display='none'"
+                         onerror="this.style.display='none'; document.getElementById('fallback-svg-icon').style.display='block';">
+                    <svg id="fallback-svg-icon" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                        <rect x="4" y="4" width="56" height="56" rx="14" fill="#078930"/>
+                        <rect x="14" y="16" width="36" height="32" rx="6" fill="#ffffff"/>
+                        <rect x="14" y="16" width="36" height="10" rx="4" fill="#fcdd09"/>
+                        <circle cx="23" cy="34" r="2.5" fill="#078930"/>
+                        <circle cx="32" cy="34" r="2.5" fill="#078930"/>
+                        <circle cx="41" cy="34" r="2.5" fill="#da121a"/>
+                        <circle cx="23" cy="41" r="2.5" fill="#078930"/>
+                        <circle cx="32" cy="41" r="2.5" fill="#078930"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1 id="brand-title">Ethiopian Calendar</h1>
+                    <p id="brand-subtitle">Bahire Hasab &amp; Holiday Tracker</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <select id="lang-select" class="lang-pill" aria-label="Language">
+                    <option value="en" selected>English</option>
+                    <option value="am">አማርኛ</option>
+                    <option value="ti">ትግርኛ</option>
+                    <option value="om">Afaan Oromoo</option>
+                </select>
+                <button id="theme-toggle-btn" type="button" class="theme-pill" title="Toggle Theme">☀</button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs" id="nav-tabs">
+            <button type="button" class="nav-btn active" data-tab="dashboard" id="nav-dashboard">Dashboard</button>
+            <button type="button" class="nav-btn" data-tab="monthly" id="nav-monthly">Monthly Calendar</button>
+            <button type="button" class="nav-btn" data-tab="converter" id="nav-converter">Date Converter</button>
+            <button type="button" class="nav-btn" data-tab="holidays" id="nav-holidays">Holidays</button>
+            <button type="button" class="nav-btn" data-tab="reminders" id="nav-reminders">Reminders</button>
+            <button type="button" class="nav-btn" data-tab="events" id="nav-events">Events</button>
+            <button type="button" class="nav-btn" data-tab="culture" id="nav-culture">Culture</button>
+            <button type="button" class="nav-btn" data-tab="settings" id="nav-settings">Settings</button>
+            <button type="button" class="nav-btn" data-tab="about" id="nav-about">About</button>
+        </nav>
+    </header>
+
+    <main class="main-wrap">
+        <!-- ===================== TAB 1: DASHBOARD ===================== -->
+        <section id="tab-dashboard" class="tab-panel active">
+            <!-- Hero Banner (እንደ ፎቶው አረንጓዴ ባነር) -->
+            <div class="hero-today-card">
+                <span class="today-pill" id="hero-today-badge">TODAY</span>
+                <div class="hero-weekday" id="hero-weekday">Tuesday</div>
+                <div class="hero-eth-date" id="hero-eth-date">Tahsas 6, 2019 E.C.</div>
+                <div class="hero-gc-date" id="hero-gc-date">Gregorian: December 15, 2026</div>
+                <div class="hero-clock-row" id="hero-clock-display"></div>
+            </div>
+
+            <!-- 3 Quick Action Cards -->
+            <div class="quick-cards-grid">
+                <button type="button" class="quick-card" id="quick-monthly-btn">
+                    <span class="qc-icon">📅</span>
+                    <span class="qc-label" id="qc-monthly-label">Monthly View</span>
+                </button>
+                <button type="button" class="quick-card" id="quick-converter-btn">
+                    <span class="qc-icon">🔄</span>
+                    <span class="qc-label" id="qc-converter-label">Date Converter</span>
+                </button>
+                <button type="button" class="quick-card" id="quick-reminder-btn">
+                    <span class="qc-icon">⏰</span>
+                    <span class="qc-label" id="qc-reminder-label">Add Reminder</span>
+                </button>
+            </div>
+
+            <!-- Two-Column Lower Section: Upcoming Holidays + Upcoming Reminders & Personal Notes -->
+            <div class="two-col-grid">
+                <div class="ui-card">
+                    <h2 class="section-heading" id="dash-holidays-title">Upcoming Holidays</h2>
+                    <div id="upcoming-holidays-list" class="stack-list"></div>
+                </div>
+
+                <div class="ui-card">
+                    <h2 class="section-heading" id="dash-reminders-title">Upcoming Reminders &amp; Events</h2>
+                    <div id="upcoming-reminders-box" class="muted-empty">No items saved yet.</div>
+                </div>
+            </div>
+
+            <!-- Weather + Personal Self-Notes Row -->
+            <div class="two-col-grid mt-16">
+                <div class="ui-card">
+                    <h2 class="section-heading" id="weather-heading">Weather Condition</h2>
+                    <div class="form-stack">
+                        <div class="row-gap">
+                            <input type="text" id="weather-city" value="Gondar" placeholder="City / Location">
+                            <button type="button" class="btn-primary" id="weather-online-btn">Refresh Online</button>
+                        </div>
+                        <div class="row-gap">
+                            <select id="weather-cond">
+                                <option value="sunny">Sunny / Clear</option>
+                                <option value="cloudy" selected>Partly Cloudy</option>
+                                <option value="rainy">Rainy</option>
+                                <option value="cool">Cool / Breezy</option>
+                            </select>
+                            <input type="number" id="weather-temp" value="22" min="-25" max="55" step="0.1">
+                            <button type="button" class="btn-secondary" id="weather-save-btn">Save</button>
+                        </div>
+                    </div>
+                    <div class="result-banner" id="weather-output"></div>
+                </div>
+
+                <div class="ui-card">
+                    <h2 class="section-heading" id="personal-notes-heading">Personal Self-Notes</h2>
+                    <form id="personal-note-form" class="row-gap mb-10">
+                        <input type="text" id="personal-note-input" placeholder="Write a personal note or thought..." required>
+                        <button type="submit" class="btn-primary" id="personal-note-add-btn">Save</button>
+                    </form>
+                    <ul id="personal-notes-list" class="clean-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 2: MONTHLY CALENDAR ===================== -->
+        <section id="tab-monthly" class="tab-panel">
+            <div class="ui-card">
+                <div class="cal-top-bar">
+                    <button type="button" class="btn-secondary" id="prev-month-btn">&lt;</button>
+                    <h2 id="cal-month-year">Tahsas 2019 E.C.</h2>
+                    <button type="button" class="btn-secondary" id="next-month-btn">&gt;</button>
+                </div>
+                <div class="cal-meta-bar">
+                    <button type="button" class="btn-primary" id="jump-today-btn">Today</button>
+                    <span class="evangelist-tag" id="evangelist-label"></span>
+                </div>
+
+                <div class="cal-weekdays" id="cal-weekdays"></div>
+                <div class="cal-grid" id="cal-days-grid"></div>
+            </div>
+
+            <div class="ui-card mt-16">
+                <h3 class="section-heading" id="months-13-title">13 Months &amp; Days Overview</h3>
+                <div class="months-13-grid" id="months-13-grid"></div>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 3: DATE CONVERTER ===================== -->
+        <section id="tab-converter" class="tab-panel">
+            <div class="two-col-grid">
+                <div class="ui-card">
+                    <h2 class="section-heading" id="gc-to-ec-heading">Gregorian &rarr; Ethiopian</h2>
+                    <div class="form-stack">
+                        <input type="date" id="gc-input">
+                        <button type="button" class="btn-primary" id="gc-to-ec-btn">Convert to Ethiopian</button>
+                    </div>
+                    <div class="result-banner" id="gc-to-ec-output"></div>
+                </div>
+
+                <div class="ui-card">
+                    <h2 class="section-heading" id="ec-to-gc-heading">Ethiopian &rarr; Gregorian</h2>
+                    <div class="form-stack">
+                        <div class="row-gap">
+                            <select id="ec-month-select"></select>
+                            <input type="number" id="ec-day-input" min="1" max="30" value="6">
+                            <input type="number" id="ec-year-input" min="1900" max="2100" value="2019">
+                        </div>
+                        <button type="button" class="btn-primary" id="ec-to-gc-btn">Convert to Gregorian</button>
+                    </div>
+                    <div class="result-banner" id="ec-to-gc-output"></div>
+                </div>
+            </div>
+
+            <div class="ui-card mt-16">
+                <h2 class="section-heading" id="age-calc-heading">Age Calculator</h2>
+                <div class="row-gap">
+                    <input type="date" id="age-birth-input">
+                    <button type="button" class="btn-primary" id="age-calc-btn">Calculate Age</button>
+                </div>
+                <div class="result-banner" id="age-calc-output"></div>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 4: HOLIDAYS & BAHIRE HASAB ===================== -->
+        <section id="tab-holidays" class="tab-panel">
+            <div class="two-col-grid">
+                <div class="ui-card">
+                    <h2 class="section-heading" id="bahire-hasab-heading">Orthodox Holidays &amp; Bahire Hasab</h2>
+                    <div class="row-gap mb-10">
+                        <input type="number" id="bh-year-input" min="1900" max="2100" value="2019">
+                        <button type="button" class="btn-primary" id="bh-calc-btn">Calculate</button>
+                    </div>
+                    <div id="bh-summary-box" class="summary-callout"></div>
+                    <ul id="bh-movable-list" class="clean-list"></ul>
+                </div>
+
+                <div class="ui-card">
+                    <h2 class="section-heading" id="islamic-section-heading">Islamic Holidays &amp; Hijri Date</h2>
+                    <div class="row-gap mb-10">
+                        <input type="date" id="hijri-gc-input">
+                        <select id="hijri-offset">
+                            <option value="-1">-1</option>
+                            <option value="0" selected>0</option>
+                            <option value="1">+1</option>
+                        </select>
+                        <button type="button" class="btn-primary" id="hijri-calc-btn">Calculate</button>
+                    </div>
+                    <div class="result-banner" id="hijri-result-output"></div>
+                    <ul id="islamic-holidays-list" class="clean-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 5: REMINDERS ===================== -->
+        <section id="tab-reminders" class="tab-panel">
+            <div class="ui-card">
+                <h2 class="section-heading" id="reminders-tab-heading">Date Reminders</h2>
+                <form id="date-reminder-form" class="row-gap mb-10">
+                    <input type="text" id="date-reminder-text" placeholder="Reminder for selected date..." required>
+                    <button type="submit" class="btn-primary" id="date-reminder-save-btn">Save</button>
+                </form>
+                <ul id="date-reminders-list" class="clean-list"></ul>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 6: EVENTS ===================== -->
+        <section id="tab-events" class="tab-panel">
+            <div class="ui-card">
+                <h2 class="section-heading" id="events-tab-heading">Community &amp; Academic Events</h2>
+                <form id="custom-event-form" class="row-gap mb-10">
+                    <input type="text" id="custom-event-title" placeholder="Event title..." required>
+                    <input type="date" id="custom-event-date" required>
+                    <button type="submit" class="btn-primary" id="custom-event-add-btn">Add Event</button>
+                </form>
+                <ul id="custom-events-list" class="clean-list"></ul>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 7: CULTURE ===================== -->
+        <section id="tab-culture" class="tab-panel">
+            <div class="ui-card">
+                <h2 class="section-heading" id="culture-tab-heading">Ethiopian Calendar &amp; 12-Hour Time</h2>
+                <p class="culture-copy" id="culture-desc-text">
+                    The Ethiopian calendar has 12 months of 30 days each and a 13th month, Pagume, with 5 or 6 days. Ethiopian time divides day and night into two 12-hour cycles starting at dawn (6:00 AM) and dusk (6:00 PM).
+                </p>
+                <div class="result-banner" id="culture-live-time"></div>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 8: SETTINGS ===================== -->
+        <section id="tab-settings" class="tab-panel">
+            <div class="ui-card">
+                <h2 class="section-heading" id="settings-tab-heading">Settings &amp; App Icon</h2>
+                <div class="form-stack">
+                    <label for="settings-lang" id="settings-lang-label">Display Language</label>
+                    <select id="settings-lang">
+                        <option value="en">English</option>
+                        <option value="am">አማርኛ</option>
+                        <option value="ti">ትግርኛ</option>
+                        <option value="om">Afaan Oromoo</option>
+                    </select>
+                    <p class="hint-text" id="icon-hint-text">
+                        App Icon file: <strong>Ethiopian-calander.jpg</strong> (automatic fallback icon included if missing).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 9: ABOUT ===================== -->
+        <section id="tab-about" class="tab-panel">
+            <div class="ui-card">
+                <h2 class="section-heading" id="about-tab-heading">About This Project</h2>
+                <p class="culture-copy">
+                    <strong>Name:</strong> Habtamu Eshetu | <strong>ID:</strong> 00666/17 | <strong>Section:</strong> 2
+                </p>
+                <ul id="about-features-list" class="clean-list"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="calendar.js"></script>
+    <script src="holidays.js"></script>
+    <script src="storage.js"></script>
+    <script src="reminders.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
